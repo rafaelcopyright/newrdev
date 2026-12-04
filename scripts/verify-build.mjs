@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { createHash } from 'node:crypto';
-import { siteConfig } from '../dist-ssr/entry-server.js';
+import { entries, siteConfig } from '../dist-ssr/entry-server.js';
 
 const origin = siteConfig.canonicalOrigin;
 const previewOrigin = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
@@ -18,7 +18,6 @@ assert(
   ),
 );
 const routes = JSON.parse(await readFile('docs/routes.json', 'utf8'));
-const { entries } = JSON.parse(await readFile('src/content/index.json', 'utf8'));
 const report = JSON.parse(await readFile('docs/migration-report.json', 'utf8'));
 const missingLinks = [];
 const legacy = JSON.parse(await readFile('docs/legacy-urls.json', 'utf8'));

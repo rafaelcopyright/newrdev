@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import ArticleBody from '@/features/content/ArticleBody';
+import { ProjectCard } from '@/components/ProjectCard';
+import { portfolioProjects } from '@/data';
 
 export default function PortfolioPage() {
   return (
@@ -15,15 +17,20 @@ export default function PortfolioPage() {
             entregam resultado.
           </h1>
           <p className="text-lg text-muted max-w-2xl">
-            Conheça os sites e projetos que construí, de blogs a lojas virtuais e sites
+            Conheça os projetos que construí, de sistemas de gestão a lojas virtuais, blogs e sites
             institucionais.
           </p>
         </div>
       </header>
-      <ArticleBody
-        id="portfolio-de-sites"
-        className="portfolio-gallery max-w-7xl mx-auto px-6 py-16"
-      />
+      <section
+        aria-label="Projetos"
+        className="portfolio-gallery max-w-7xl mx-auto px-6 py-16 grid gap-6 md:grid-cols-2"
+      >
+        {portfolioProjects.map((project) => (
+          <ProjectCard key={project.id} project={project} heading="h2" />
+        ))}
+        <ArticleBody id="portfolio-de-sites" />
+      </section>
       <section className="max-w-7xl mx-auto px-6 py-16">
         <div className="rounded-3xl border border-border bg-bg-elev p-10 sm:p-16 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>

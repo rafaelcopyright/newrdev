@@ -5,9 +5,10 @@ import Seo from '@/features/seo/Seo';
 import ArticleBody from './ArticleBody';
 
 export default function ContentPage({ entry }: { entry: ContentEntry }) {
-  const related = posts
-    .filter((post) => post.id !== entry.id && post.category === entry.category)
-    .slice(0, 3);
+  const isPortfolioProject = 'repository' in entry;
+  const related = isPortfolioProject
+    ? []
+    : posts.filter((post) => post.id !== entry.id && post.category === entry.category).slice(0, 3);
   return (
     <article className="pt-32 pb-16">
       <Seo title={`${entry.seoTitle} | Rafael.dev`} description={entry.excerpt} entry={entry} />
@@ -25,7 +26,7 @@ export default function ContentPage({ entry }: { entry: ContentEntry }) {
           )}
         </nav>
         <h1 className="font-display text-4xl sm:text-5xl mb-6">{entry.title}</h1>
-        {entry.kind === 'post' && (
+        {!isPortfolioProject && entry.kind === 'post' && (
           <p className="text-sm text-muted">
             Por {entry.author} · <time dateTime={entry.published}>{entry.date}</time> ·{' '}
             {entry.readTime} de leitura
@@ -36,7 +37,7 @@ export default function ContentPage({ entry }: { entry: ContentEntry }) {
             src={entry.image}
             srcSet={entry.imageSrcSet}
             sizes="(max-width: 896px) calc(100vw - 48px), 848px"
-            alt=""
+            alt={isPortfolioProject ? entry.imageAlt : ''}
             width={entry.imageWidth}
             height={entry.imageHeight}
             {...{ fetchpriority: 'high' }}
@@ -44,8 +45,19 @@ export default function ContentPage({ entry }: { entry: ContentEntry }) {
           />
         )}
       </header>
-      <ArticleBody id={entry.id} className="max-w-3xl mx-auto px-6" />
-      {entry.kind === 'post' && (
+      {isPortfolioProject ? (
+        <div className="article-body max-w-3xl mx-auto px-6">
+          {entry.description.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <p>
+            <a href={entry.repository}>Ver código no GitHub</a>
+          </p>
+        </div>
+      ) : (
+        <ArticleBody id={entry.id} className="max-w-3xl mx-auto px-6" />
+      )}
+      {!isPortfolioProject && entry.kind === 'post' && (
         <footer className="max-w-3xl mx-auto px-6 mt-12 flex gap-3 flex-wrap">
           {entry.terms.map((term) => (
             <Link

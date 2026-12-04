@@ -142,8 +142,8 @@ export default function HomePage() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.slice(0, 3).map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
+          {projects.slice(0, 3).map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </section>

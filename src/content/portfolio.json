@@ -1,0 +1,24 @@
+[
+  {
+    "id": "navalha",
+    "path": "/portfolio/navalha/",
+    "title": "Navalha — Gestão e agendamento de barbearias",
+    "seoTitle": "Navalha — Gestão e agendamento de barbearias",
+    "excerpt": "Sistema para organizar horários, clientes e equipe de uma barbearia e acompanhar os atendimentos e a receita prevista do dia.",
+    "description": [
+      "O Navalha é um aplicativo web instalável para barbearias. O cliente escolhe um serviço, um profissional e um horário disponível. Pelo app, também pode reagendar ou cancelar a reserva. Cada barbeiro acompanha a própria agenda e marca os atendimentos concluídos.",
+      "No painel da barbearia, o proprietário gerencia a equipe, os serviços e os horários de funcionamento. Também pode consultar o histórico de clientes, acompanhar a ocupação da agenda e conferir a receita prevista do dia."
+    ],
+    "repository": "https://github.com/rafaelcopyright/navalha-gestao-e-agendamento-de-barbearia",
+    "image": "/media/navalha-agenda.webp",
+    "imageSmall": "/media/navalha-agenda-480.webp",
+    "imageSrcSet": "/media/navalha-agenda-480.webp 480w, /media/navalha-agenda-768.webp 768w, /media/navalha-agenda.webp 1920w",
+    "imageWidth": 1920,
+    "imageHeight": 1080,
+    "imageAlt": "Painel do Navalha com a agenda do dia organizada por profissional e o resumo dos atendimentos.",
+    "published": "2026-12-04",
+    "modified": "2026-12-04",
+    "author": "Rafael Reis",
+    "kind": "portfolio"
+  }
+]

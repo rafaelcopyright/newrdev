@@ -122,37 +122,32 @@ body {
   border: 1px solid var(--border);
   padding: 0.5rem;
 }
-.portfolio-gallery > div {
-  display: grid;
-  gap: 1.5rem;
+.portfolio-gallery > .article-body,
+.portfolio-gallery > .article-body > div {
+  display: contents;
 }
-.portfolio-gallery article {
+.portfolio-gallery .article-body article {
   padding: 1.5rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--bg-elev);
 }
-.portfolio-gallery article img {
+.portfolio-gallery .article-body article img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
-.portfolio-gallery article h2 {
+.portfolio-gallery .article-body article h2 {
   margin-top: 1.5rem;
   font-size: 1.5rem;
 }
-.portfolio-gallery article p {
+.portfolio-gallery .article-body article p {
   margin-top: 1rem;
   font-size: 1rem;
   color: var(--text-muted);
 }
-.portfolio-gallery > div > * + * {
+.portfolio-gallery .article-body > div > * + * {
   margin-top: 0;
-}
-@media (min-width: 768px) {
-  .portfolio-gallery > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

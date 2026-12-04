@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom';
 import type { Project } from '@/data';
-export function ProjectCard({ project }: { project: Project; index?: number }) {
+export function ProjectCard({
+  project,
+  heading: Heading = 'h3',
+}: {
+  project: Project;
+  heading?: 'h2' | 'h3';
+}) {
   return (
     <article className="rounded-2xl border border-border overflow-hidden bg-bg-elev">
       <Link to={project.path} className="block hover:text-blue-bright">
@@ -17,7 +23,7 @@ export function ProjectCard({ project }: { project: Project; index?: number }) {
           />
         )}
         <div className="p-6">
-          <h3 className="font-display-md text-2xl mb-3">{project.title}</h3>
+          <Heading className="font-display-md text-2xl mb-3">{project.title}</Heading>
           <p className="text-muted text-sm">{project.excerpt}</p>
         </div>
       </Link>
